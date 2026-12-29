@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTD | Digital Portfolio - Trần Tấn Dũng (Công nghệ bán dẫn)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B192C',
+            'navy-light': '#162B47',
+            silicon: '#06B6D4',
+            'silicon-dark': '#0891B2',
+            surface: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Hiệu ứng nền mạch điện tinh tế cho banner */
+    .circuit-grid {
+      background-image:
+        linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Chuyển tab mượt mà */
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-surface text-slate-800 font-sans antialiased selection:bg-silicon/20 selection:text-navy">
+
+  <!-- ==================== HEADER DÍNH TRÊN CÙNG (MÔ PHỎNG GOOGLE SITES) ==================== -->
+  <header class="no-print sticky top-0 z-40 bg-navy/95 backdrop-blur-md text-white border-b border-silicon/20 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo chữ -->
+        <button onclick="switchPage('intro')" class="flex items-center gap-2.5 text-left group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-silicon to-blue-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <!-- Icon vi mạch SVG tối giản -->
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="7" y="7" width="10" height="10" rx="2" />
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-bold text-sm sm:text-base tracking-tight block leading-tight">TTD | Digital Portfolio</span>
+            <span class="text-[11px] text-silicon/90 hidden sm:block leading-tight">Công nghệ bán dẫn</span>
+          </div>
+        </button>
+
+        <!-- Điều hướng chính (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button data-nav="intro" onclick="switchPage('intro')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition text-white bg-silicon/20 border border-silicon/40">
+            Giới thiệu
+          </button>
+
+          <!-- Dropdown Dự án -->
+          <div class="relative group">
+            <button data-nav="projects" onclick="switchPage('projects')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition text-slate-200 hover:text-white hover:bg-white/10 flex items-center gap-1.5">
+              <span>Dự án (6 Bài tập)</span>
+              <svg class="w-4 h-4 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+              <div class="bg-white text-slate-800 rounded-xl shadow-xl border border-slate-200 p-2 space-y-0.5">
+                <button onclick="openProject(1)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium hover:bg-sky-50 hover:text-silicon-dark flex items-center justify-between">
+                  <span>Bài 1 (1.4): Tệp tin &amp; thư mục</span><span class="text-slate-400">→</span>
+                </button>
+                <button onclick="openProject(2)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium hover:bg-sky-50 hover:text-silicon-dark flex items-center justify-between">
+                  <span>Bài 2 (2.4): Tìm kiếm &amp; đánh giá tin</span><span class="text-slate-400">→</span>
+                </button>
+                <button onclick="openProject(3)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium hover:bg-sky-50 hover:text-silicon-dark flex items-center justify-between">
+                  <span>Bài 3 (3.4): Viết Prompt hiệu quả</span><span class="text-slate-400">→</span>
+                </button>
+                <button onclick="openProject(4)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium hover:bg-sky-50 hover:text-silicon-dark flex items-center justify-between">
+                  <span>Bài 4 (4.4): Hợp tác trực tuyến</span><span class="text-slate-400">→</span>
+                </button>
+                <button onclick="openProject(5)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium hover:bg-sky-50 hover:text-silicon-dark flex items-center justify-between">
+                  <span>Bài 5 (5.4): Sáng tạo nội dung AI</span><span class="text-slate-400">→</span>
+                </button>
+                <button onclick="openProject(6)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium hover:bg-sky-50 hover:text-silicon-dark flex items-center justify-between">
+                  <span>Bài 6 (6.4): AI có trách nhiệm</span><span class="text-slate-400">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button data-nav="summary" onclick="switchPage('summary')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition text-slate-200 hover:text-white hover:bg-white/10">
+            Tổng kết
+          </button>
+        </nav>
+      </div>
+
+      <!-- Thanh điều hướng phụ cho điện thoại -->
+      <div class="flex md:hidden items-center justify-center gap-2 pb-2.5 border-t border-white/10 pt-2">
+        <button data-nav="intro" onclick="switchPage('intro')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-white bg-silicon/20 border border-silicon/40">Giới thiệu</button>
+        <button data-nav="projects" onclick="switchPage('projects')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10">Dự án (6)</button>
+        <button data-nav="summary" onclick="switchPage('summary')" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-medium text-slate-200 hover:bg-white/10">Tổng kết</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+    <!-- ==================== TRANG 1: GIỚI THIỆU ==================== -->
+    <section id="page-intro" class="page-section fade-in space-y-8">
+      <!-- Banner chuyên nghiệp có họa tiết Wafer / Mạch tích hợp SVG -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy via-navy-light to-navy text-white shadow-xl border border-silicon/20">
+        <div class="absolute inset-0 circuit-grid opacity-80"></div>
+        <!-- Họa tiết Wafer SVG tinh tế bên phải -->
+        <svg class="absolute -right-16 -bottom-16 sm:-right-8 sm:-top-8 w-72 h-72 sm:w-96 sm:h-96 opacity-20 pointer-events-none" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="90" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <circle cx="100" cy="100" r="74" stroke="#06B6D4" stroke-width="1"/>
+          <circle cx="100" cy="100" r="56" stroke="#38BDF8" stroke-width="0.8"/>
+          <rect x="44" y="44" width="112" height="112" rx="4" stroke="#06B6D4" stroke-width="0.8"/>
+          <path d="M44 68H156M44 92H156M44 116H156M44 140H156M68 44V156M92 44V156M116 44V156M140 44V156" stroke="#06B6D4" stroke-width="0.6"/>
+          <circle cx="68" cy="68" r="3" fill="#06B6D4"/>
+          <circle cx="116" cy="92" r="3" fill="#38BDF8"/>
+          <circle cx="92" cy="140" r="3" fill="#06B6D4"/>
+          <circle cx="140" cy="68" r="3" fill="#38BDF8"/>
+        </svg>
+
+        <div class="relative z-10 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-silicon/15 border border-silicon/40 text-silicon text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-silicon animate-pulse"></span>
+              PORTFOLIO KỸ THUẬT SỐ &bull; NHẬP MÔN CÔNG NGHỆ SỐ &amp; ỨNG DỤNG AI
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Trần Tấn Dũng
+            </h1>
+            <p class="text-lg sm:text-xl text-cyan-200 font-medium">
+              Sinh viên Ngành Công nghệ bán dẫn
+            </p>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Không gian lưu trữ, hệ thống hóa và trình bày các sản phẩm thực hành xuyên suốt học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em> — kết hợp tư duy kỹ thuật vi mạch với năng lực khai thác công nghệ số và AI có trách nhiệm.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3 no-print">
+              <button onclick="openProject(1)" class="px-5 py-2.5 rounded-xl bg-silicon hover:bg-silicon-dark text-navy hover:text-white font-semibold text-sm transition shadow-md">
+                Xem 6 Bài tập dự án →
+              </button>
+              <button onclick="switchPage('summary')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-sm transition">
+                Đọc phần Tổng kết
+              </button>
+            </div>
+          </div>
+          <!-- Ảnh cá nhân -->
+          <img src="hinh-anh/anh-ca-nhan.jpg" alt="Ảnh Trần Tấn Dũng" class="w-36 h-48 lg:w-44 lg:h-56 object-cover object-top rounded-2xl border-2 border-silicon/60 shadow-lg shrink-0 self-center bg-white" />
+        </div>
+      </div>
+
+      <!-- Thông tin cá nhân + Nút sao chép -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-break-inside-avoid">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-navy text-silicon flex items-center justify-center font-bold text-sm">01</span>
+            <h2 class="text-xl font-bold text-navy">Thông tin cá nhân</h2>
+          </div>
+        </div>
+
+        <div id="copy-profile" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Họ và tên</span>
+            <span class="font-semibold text-navy text-base">Trần Tấn Dũng</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Ngành học</span>
+            <span class="font-semibold text-navy text-base">Công nghệ bán dẫn</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Học phần</span>
+            <span class="font-medium text-slate-800">Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Mã sinh viên / Lớp / Trường</span>
+            <span class="font-semibold text-navy">26000851 &bull; Lớp QHT7 &bull; Trường Đại học Khoa học Tự nhiên, ĐHQG Hà Nội</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 md:col-span-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Sở thích &amp; Mối quan tâm chuyên môn</span>
+            <span class="text-slate-700"><strong>Sở thích:</strong> đọc sách và nhiếp ảnh.<br /><strong>Quan tâm chuyên môn:</strong> thiết kế vi mạch (IC Design), tìm hiểu quy trình chế tạo bán dẫn (quang khắc, khắc plasma, đóng gói chip), và ứng dụng công nghệ AI trong kỹ thuật &amp; tự động hóa học tập.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 md:col-span-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block mb-1">Email</span>
+            <a href="mailto:26000851@hus.edu.vn" class="font-medium text-silicon-dark underline">26000851@hus.edu.vn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mục tiêu học tập & Mục tiêu Portfolio -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Mục tiêu học tập -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col print-break-inside-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-navy text-silicon flex items-center justify-center font-bold text-sm">02</span>
+              <h2 class="text-lg font-bold text-navy">Mục tiêu học tập &amp; Định hướng</h2>
+            </div>
+          </div>
+          <div id="copy-goals" class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <div>
+              <h3 class="font-semibold text-navy mb-1 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-silicon"></span> Ngắn hạn (Trong giai đoạn đại cương &amp; cơ sở ngành)
+              </h3>
+              <p>Làm chủ các kỹ năng số nền tảng: tổ chức dữ liệu học tập và báo cáo phòng thí nghiệm khoa học, tìm kiếm và kiểm chứng tài liệu học thuật (IEEE, datasheet linh kiện), phối hợp nhóm hiệu quả trên công cụ trực tuyến và ứng dụng AI tạo sinh để tăng tốc độ tiếp thu kiến thức nhưng vẫn giữ vững tư duy độc lập.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold text-navy mb-1 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-silicon"></span> Dài hạn (Định hướng nghề nghiệp ngành Bán dẫn)
+              </h3>
+              <p>Xây dựng nền tảng vững chắc để theo đuổi lĩnh vực <strong>Công nghệ bán dẫn</strong> (từ thiết kế vi mạch, mô phỏng vật liệu/linh kiện cho đến quy trình sản xuất và kiểm thử chip). Từng bước kết hợp kiến thức kỹ thuật với AI nhằm tối ưu hóa quy trình làm việc, phân tích dữ liệu kỹ thuật và tạo giá trị thực tiễn trong hệ sinh thái công nghệ cao.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mục tiêu của Portfolio -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col print-break-inside-avoid">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-navy text-silicon flex items-center justify-center font-bold text-sm">03</span>
+              <h2 class="text-lg font-bold text-navy">Mục tiêu của Portfolio</h2>
+            </div>
+          </div>
+          <ul id="copy-portfolio-goals" class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-md bg-cyan-50 text-silicon-dark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong>Lưu trữ &amp; hệ thống hóa sản phẩm:</strong> Gom toàn bộ 6 bài tập thành phần về một không gian trực quan, dễ tra cứu và xuất bản PDF để phục vụ đánh giá và lưu hồ sơ học tập.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-md bg-cyan-50 text-silicon-dark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong>Minh chứng năng lực số thực tế:</strong> Không chỉ trưng bày kết quả cuối cùng mà còn thể hiện rõ tư duy quy trình, cách phân tích sâu và tính liêm chính học thuật khi sử dụng AI.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-0.5 w-5 h-5 rounded-md bg-cyan-50 text-silicon-dark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+              <span><strong>Nền tảng phát triển hồ sơ cá nhân:</strong> Làm bước đệm để tiếp tục cập nhật các đồ án chuyên ngành bán dẫn, bài lab vi mạch và dự án nghiên cứu phục vụ thực tập/kết nối nghề nghiệp tương lai.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sơ đồ lưới 6 thẻ điều hướng tới Trang Dự án -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-break-inside-avoid">
+        <div class="mb-6">
+          <h2 class="text-xl font-bold text-navy">Sơ đồ điều hướng nhanh — 6 Bài tập Dự án</h2>
+          <p class="text-sm text-slate-500 mt-1">Nhấp vào từng thẻ bên dưới để chuyển trực tiếp đến nội dung chi tiết của bài tập tương ứng.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button onclick="openProject(1)" class="text-left group p-5 rounded-xl border border-slate-200 hover:border-silicon bg-slate-50/70 hover:bg-cyan-50/40 transition shadow-sm hover:shadow">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy text-silicon">Bài 1 &bull; Mục 1.4</span>
+              <span class="text-slate-400 group-hover:text-silicon-dark transition">→</span>
+            </div>
+            <h3 class="font-bold text-navy text-sm sm:text-base group-hover:text-silicon-dark transition">Thao tác cơ bản với tệp tin &amp; thư mục</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin trên File Explorer.</p>
+          </button>
+
+          <button onclick="openProject(2)" class="text-left group p-5 rounded-xl border border-slate-200 hover:border-silicon bg-slate-50/70 hover:bg-cyan-50/40 transition shadow-sm hover:shadow">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy text-silicon">Bài 2 &bull; Mục 2.4</span>
+              <span class="text-slate-400 group-hover:text-silicon-dark transition">→</span>
+            </div>
+            <h3 class="font-bold text-navy text-sm sm:text-base group-hover:text-silicon-dark transition">Tìm kiếm &amp; đánh giá thông tin học thuật</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">IoT trong giáo dục thông minh: tìm kiếm, tổng quan và xếp hạng 10 nguồn.</p>
+          </button>
+
+          <button onclick="openProject(3)" class="text-left group p-5 rounded-xl border border-slate-200 hover:border-silicon bg-slate-50/70 hover:bg-cyan-50/40 transition shadow-sm hover:shadow">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy text-silicon">Bài 3 &bull; Mục 3.4</span>
+              <span class="text-slate-400 group-hover:text-silicon-dark transition">→</span>
+            </div>
+            <h3 class="font-bold text-navy text-sm sm:text-base group-hover:text-silicon-dark transition">Viết Prompt hiệu quả cho tác vụ học tập</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">3 tác vụ học tập, mỗi tác vụ 3 phiên bản Prompt và khung R.C.T.E.F.</p>
+          </button>
+
+          <button onclick="openProject(4)" class="text-left group p-5 rounded-xl border border-slate-200 hover:border-silicon bg-slate-50/70 hover:bg-cyan-50/40 transition shadow-sm hover:shadow">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy text-silicon">Bài 4 &bull; Mục 4.4</span>
+              <span class="text-slate-400 group-hover:text-silicon-dark transition">→</span>
+            </div>
+            <h3 class="font-bold text-navy text-sm sm:text-base group-hover:text-silicon-dark transition">Sử dụng công cụ hợp tác trực tuyến</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Vai trò Quản lý tài liệu của Nhóm 35: Google Docs, Drive, Zoom, Meet, Zalo.</p>
+          </button>
+
+          <button onclick="openProject(5)" class="text-left group p-5 rounded-xl border border-slate-200 hover:border-silicon bg-slate-50/70 hover:bg-cyan-50/40 transition shadow-sm hover:shadow">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy text-silicon">Bài 5 &bull; Mục 5.4</span>
+              <span class="text-slate-400 group-hover:text-silicon-dark transition">→</span>
+            </div>
+            <h3 class="font-bold text-navy text-sm sm:text-base group-hover:text-silicon-dark transition">Sáng tạo nội dung số với AI tạo sinh</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Infographic "Học lập trình cùng AI" với Gemini, DALL-E và Canva AI.</p>
+          </button>
+
+          <button onclick="openProject(6)" class="text-left group p-5 rounded-xl border border-slate-200 hover:border-silicon bg-slate-50/70 hover:bg-cyan-50/40 transition shadow-sm hover:shadow">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy text-silicon">Bài 6 &bull; Mục 6.4</span>
+              <span class="text-slate-400 group-hover:text-silicon-dark transition">→</span>
+            </div>
+            <h3 class="font-bold text-navy text-sm sm:text-base group-hover:text-silicon-dark transition">AI có trách nhiệm &amp; liêm chính học thuật</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">Phân tích chính sách đại học, đạo đức AI, 6 nguyên tắc cá nhân và infographic.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRANG 2: DỰ ÁN (6 BÀI TẬP) ==================== -->
+    <section id="page-projects" class="page-section hidden fade-in space-y-6 print-break-before">
+      <!-- Tiêu đề Trang Dự án -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-silicon-dark">Trang Dự án &bull; Tổng hợp 6 bài tập thành phần</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Sản phẩm &amp; Phân tích chuyên sâu </h2>
+        </div>
+      </div>
+
+      <!-- Thanh chuyển tab 6 bài tập -->
+      <div class="no-print flex overflow-x-auto gap-2 pb-2 -mx-1 px-1">
+        <button data-tab="1" onclick="openProject(1)" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy text-white shadow-sm">Bài 1 (1.4)</button>
+        <button data-tab="2" onclick="openProject(2)" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-silicon">Bài 2 (2.4)</button>
+        <button data-tab="3" onclick="openProject(3)" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-silicon">Bài 3 (3.4)</button>
+        <button data-tab="4" onclick="openProject(4)" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-silicon">Bài 4 (4.4)</button>
+        <button data-tab="5" onclick="openProject(5)" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-silicon">Bài 5 (5.4)</button>
+        <button data-tab="6" onclick="openProject(6)" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-silicon">Bài 6 (6.4)</button>
+      </div>
+
+      <!-- ====== BÀI 1 ====== -->
+      <article id="project-1" class="project-panel bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 print-break-inside-avoid">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-silicon-dark border border-silicon/30 mb-2">Bài tập 1 &bull; Mục 1.4 &bull; Máy tính và các thiết bị ngoại vi</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">Thao tác cơ bản với tệp tin và thư mục</h3>
+          </div>
+        </div>
+
+        <div id="copy-p1" class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-silicon"><h4 class="font-bold text-navy mb-1">1. Mục tiêu bài tập</h4><p>Thực hành các thao tác cơ bản với tệp tin và thư mục trên File Explorer của Windows.</p></div>
+          <div class="space-y-4"><h4 class="font-bold text-navy text-base">2. Quá trình thực hiện &amp; Kết quả</h4><ul class="list-disc pl-5 space-y-1.5"><li>Mở File Explorer bằng <strong>Windows + E</strong>, truy cập ổ đĩa và tạo thư mục thực hành.</li><li>Tạo tệp <code class="font-mono text-xs">GhiChu.txt</code>, đổi tên thành <code class="font-mono text-xs">GhiChuQuanTrong.txt</code>, tạo thư mục con <code class="font-mono text-xs">TaiLieu</code>.</li><li>Sao chép (Ctrl + C, Ctrl + V) và di chuyển (Ctrl + X, Ctrl + V) tệp tin.</li><li>Xóa vào Thùng rác, xóa vĩnh viễn bằng <strong>Shift + Delete</strong> và khôi phục bằng Restore.</li></ul></div>
+          <div class="p-5 rounded-xl border border-silicon/40 bg-cyan-50/40 space-y-4">
+            <h4 class="font-bold text-navy text-base">3. Minh chứng sản phẩm</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai1_trang2.jpg" target="_blank"><img src="hinh-anh/bai1_trang2.jpg" alt="Truy cập ổ đĩa và tạo thư mục mới" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Truy cập ổ đĩa và tạo thư mục mới</figcaption></figure><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai1_trang13.jpg" target="_blank"><img src="hinh-anh/bai1_trang13.jpg" alt="Xóa vĩnh viễn và khôi phục từ Thùng rác" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Xóa vĩnh viễn và khôi phục từ Thùng rác</figcaption></figure></div>
+            <div class="no-print flex flex-wrap gap-3 justify-center">
+              <a href="tai-lieu/Bai1_26000851.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-silicon text-navy font-semibold text-sm">Xem báo cáo đầy đủ (PDF)</a>
+              <a href="tai-lieu/Bai1_26000851.pdf" download class="px-4 py-2 rounded-lg bg-navy text-white font-semibold text-sm">Tải về</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====== BÀI 2 ====== -->
+      <article id="project-2" class="project-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 print-break-inside-avoid print-break-before">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-silicon-dark border border-silicon/30 mb-2">Bài tập 2 &bull; Mục 2.4 &bull; Khai thác dữ liệu và thông tin</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">Tìm kiếm và đánh giá thông tin học thuật</h3>
+          </div>
+        </div>
+
+        <div id="copy-p2" class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-silicon"><h4 class="font-bold text-navy mb-1">1. Mục tiêu bài tập</h4><p>Tìm kiếm và đánh giá độ tin cậy nguồn học thuật cho chủ đề <strong>Ứng dụng Internet vạn vật (IoT) trong giáo dục thông minh</strong>.</p></div>
+          <div class="space-y-4"><h4 class="font-bold text-navy text-base">2. Quá trình thực hiện &amp; Kết quả</h4><ul class="list-disc pl-5 space-y-1.5"><li>Tìm theo các cụm từ khóa như "IoT smart classroom", "IoT education systematic review", "IoT cybersecurity privacy" trên IEEE Xplore, ERIC, tạp chí chuyên ngành, NIST và UNESCO.</li><li>Chọn 6 bài báo, 2 sách và 2 tài liệu của cơ quan chuyên môn; chấm theo tác giả, nơi xuất bản, phương pháp, khả năng truy xuất và tính cập nhật.</li><li>Kết quả: 4 nguồn xếp hạng <strong>Rất cao</strong>, 6 nguồn xếp hạng <strong>Cao</strong>; trích dẫn theo chuẩn Harvard.</li><li>Kết luận: IoT nên được dùng như công cụ hỗ trợ mục tiêu sư phạm cụ thể, đi kèm quản trị dữ liệu rõ ràng.</li></ul></div>
+          <div class="p-5 rounded-xl border border-silicon/40 bg-cyan-50/40 space-y-4">
+            <h4 class="font-bold text-navy text-base">3. Minh chứng sản phẩm</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai2_trang1.jpg" target="_blank"><img src="hinh-anh/bai2_trang1.jpg" alt="Phạm vi và phương pháp tìm kiếm" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Phạm vi và phương pháp tìm kiếm</figcaption></figure><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai2_trang3.jpg" target="_blank"><img src="hinh-anh/bai2_trang3.jpg" alt="Bảng xếp hạng độ tin cậy 10 nguồn" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Bảng xếp hạng độ tin cậy 10 nguồn</figcaption></figure></div>
+            <div class="no-print flex flex-wrap gap-3 justify-center">
+              <a href="tai-lieu/Bai2_26000851.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-silicon text-navy font-semibold text-sm">Xem báo cáo đầy đủ (PDF)</a>
+              <a href="tai-lieu/Bai2_26000851.pdf" download class="px-4 py-2 rounded-lg bg-navy text-white font-semibold text-sm">Tải về</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====== BÀI 3 ====== -->
+      <article id="project-3" class="project-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 print-break-inside-avoid print-break-before">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-silicon-dark border border-silicon/30 mb-2">Bài tập 3 &bull; Mục 3.4 &bull; Tổng quan về trí tuệ nhân tạo</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+          </div>
+        </div>
+
+        <div id="copy-p3" class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-silicon"><h4 class="font-bold text-navy mb-1">1. Mục tiêu bài tập</h4><p>Phát triển kỹ năng viết Prompt hiệu quả cho 3 tác vụ học tập với ChatGPT.</p></div>
+          <div class="space-y-4"><h4 class="font-bold text-navy text-base">2. Quá trình thực hiện &amp; Kết quả</h4><ul class="list-disc pl-5 space-y-1.5"><li><strong>Tác vụ:</strong> tóm tắt tài liệu học thuật, giải thích cơ chế Self-Attention, tạo câu hỏi ôn tập Agile/Scrum.</li><li>Mỗi tác vụ thử 3 phiên bản: Cơ bản → Cải tiến → Nâng cao (Role, Chain-of-Thought, Few-shot, ràng buộc).</li><li>Prompt nâng cao cho đầu ra đầy đủ, có cấu trúc và chủ động hơn.</li><li>Đúc kết khung <strong>R.C.T.E.F</strong>: Role, Context &amp; Constraints, Task &amp; Thinking steps, Examples, Format.</li></ul></div>
+          <div class="p-5 rounded-xl border border-silicon/40 bg-cyan-50/40 space-y-4">
+            <h4 class="font-bold text-navy text-base">3. Minh chứng sản phẩm</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai3_trang4.jpg" target="_blank"><img src="hinh-anh/bai3_trang4.jpg" alt="Thử nghiệm các phiên bản Prompt" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Thử nghiệm các phiên bản Prompt</figcaption></figure><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai3_trang7.jpg" target="_blank"><img src="hinh-anh/bai3_trang7.jpg" alt="Bảng so sánh kết quả" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Bảng so sánh kết quả</figcaption></figure></div>
+            <div class="no-print flex flex-wrap gap-3 justify-center">
+              <a href="tai-lieu/Bai3_26000851.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-silicon text-navy font-semibold text-sm">Xem báo cáo đầy đủ (PDF)</a>
+              <a href="tai-lieu/Bai3_26000851.pdf" download class="px-4 py-2 rounded-lg bg-navy text-white font-semibold text-sm">Tải về</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====== BÀI 4 ====== -->
+      <article id="project-4" class="project-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 print-break-inside-avoid print-break-before">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-silicon-dark border border-silicon/30 mb-2">Bài tập 4 &bull; Mục 4.4 &bull; Giao tiếp và hợp tác trong môi trường số</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+          </div>
+        </div>
+
+        <div id="copy-p4" class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-silicon"><h4 class="font-bold text-navy mb-1">1. Mục tiêu bài tập</h4><p>Thực hành công cụ hợp tác trực tuyến trong dự án 7 ngày của Nhóm 35: <strong>Ứng dụng AI và công nghệ số trong học tập</strong>. Vai trò cá nhân: Quản lý tài liệu.</p></div>
+          <div class="space-y-4"><h4 class="font-bold text-navy text-base">2. Quá trình thực hiện &amp; Kết quả</h4><ul class="list-disc pl-5 space-y-1.5"><li>Khởi tạo và quản lý tệp viết chung trên Google Docs cho 5 thành viên.</li><li>Phối hợp trên Google Drive, Zalo, Google Meet và Zoom.</li><li>Phân tích 3 thách thức (lệch đề mục phân công, xung đột chỉnh sửa, phân tán kênh giao tiếp) và giải pháp.</li><li>Đề xuất chuẩn hóa cây thư mục Drive 2 cấp, quy tắc đặt tên và phân quyền.</li></ul></div>
+          <div class="p-5 rounded-xl border border-silicon/40 bg-cyan-50/40 space-y-4">
+            <h4 class="font-bold text-navy text-base">3. Minh chứng sản phẩm</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai4_trang1.jpg" target="_blank"><img src="hinh-anh/bai4_trang1.jpg" alt="Tổng quan dự án và phân vai" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Tổng quan dự án và phân vai</figcaption></figure><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai4_trang3.jpg" target="_blank"><img src="hinh-anh/bai4_trang3.jpg" alt="Hệ sinh thái công cụ hợp tác" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Hệ sinh thái công cụ hợp tác</figcaption></figure></div>
+            <div class="no-print flex flex-wrap gap-3 justify-center">
+              <a href="tai-lieu/Bai4_26000851.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-silicon text-navy font-semibold text-sm">Xem báo cáo đầy đủ (PDF)</a>
+              <a href="tai-lieu/Bai4_26000851.pdf" download class="px-4 py-2 rounded-lg bg-navy text-white font-semibold text-sm">Tải về</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====== BÀI 5 ====== -->
+      <article id="project-5" class="project-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 print-break-inside-avoid print-break-before">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-silicon-dark border border-silicon/30 mb-2">Bài tập 5 &bull; Mục 5.4 &bull; Sáng tạo nội dung số</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h3>
+          </div>
+        </div>
+
+        <div id="copy-p5" class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-silicon"><h4 class="font-bold text-navy mb-1">1. Mục tiêu bài tập</h4><p>Thiết kế infographic <strong>"Học lập trình cùng AI sao cho không mất gốc?"</strong> theo quy trình T–G–Đ–K.</p></div>
+          <div class="space-y-4"><h4 class="font-bold text-navy text-base">2. Quá trình thực hiện &amp; Kết quả</h4><ul class="list-disc pl-5 space-y-1.5"><li>Google Gemini lên nội dung, DALL-E tạo minh họa, Canva AI dựng bố cục.</li><li>Tinh chỉnh prompt theo công thức R–T–C–F và lưu 3 phiên bản v1 → v3.</li><li>Đóng góp cá nhân ước tính khoảng 63%, AI khoảng 37%.</li><li>Phân tích 4 vấn đề đạo đức: bản quyền, minh bạch, kiểm chứng và mai một kỹ năng.</li></ul><p><a class="text-silicon-dark underline font-medium" href="https://canva.link/kzut240s9b4p3w2" target="_blank" rel="noopener">Xem sản phẩm cuối trên Canva</a> &bull; <a class="text-silicon-dark underline font-medium" href="https://canva.link/dkv6byhuiiqchvo" target="_blank" rel="noopener">Xem các phiên bản v1–v3</a></p></div>
+          <div class="p-5 rounded-xl border border-silicon/40 bg-cyan-50/40 space-y-4">
+            <h4 class="font-bold text-navy text-base">3. Minh chứng sản phẩm</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai5_trang5.jpg" target="_blank"><img src="hinh-anh/bai5_trang5.jpg" alt="Thiết kế trên Canva" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Thiết kế trên Canva</figcaption></figure><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai5_trang6.jpg" target="_blank"><img src="hinh-anh/bai5_trang6.jpg" alt="Ba phiên bản v1 → v3" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Ba phiên bản v1 → v3</figcaption></figure></div>
+            <div class="no-print flex flex-wrap gap-3 justify-center">
+              <a href="tai-lieu/Bai5_26000851.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-silicon text-navy font-semibold text-sm">Xem báo cáo đầy đủ (PDF)</a>
+              <a href="tai-lieu/Bai5_26000851.pdf" download class="px-4 py-2 rounded-lg bg-navy text-white font-semibold text-sm">Tải về</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ====== BÀI 6 ====== -->
+      <article id="project-6" class="project-panel hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 print-break-inside-avoid print-break-before">
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-50 text-silicon-dark border border-silicon/30 mb-2">Bài tập 6 &bull; Mục 6.4 &bull; An toàn và liêm chính học thuật</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">Sử dụng AI có trách nhiệm trong học tập &amp; nghiên cứu</h3>
+          </div>
+        </div>
+
+        <div id="copy-p6" class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-silicon"><h4 class="font-bold text-navy mb-1">1. Mục tiêu bài tập</h4><p>Tìm hiểu và thực hành sử dụng AI có trách nhiệm, đúng đạo đức trong học tập và nghiên cứu.</p></div>
+          <div class="space-y-4"><h4 class="font-bold text-navy text-base">2. Quá trình thực hiện &amp; Kết quả</h4><ul class="list-disc pl-5 space-y-1.5"><li>So sánh định hướng sử dụng AI tại ĐHQGHN, Bách khoa Hà Nội, UEH và RMIT Việt Nam.</li><li>Tương tác 3 vòng với Gemini để lập dàn ý, phản biện và biên tập; khai báo việc dùng AI theo APA 7.</li><li>Phân mức "Đèn giao thông học thuật": Xanh (hỗ trợ hợp lý), Vàng (có điều kiện), Đỏ (gian lận).</li><li><strong>6 nguyên tắc cá nhân:</strong> Bản nháp số 0; minh bạch dấu vết AI; không nguồn gốc thì không dùng; kiểm tra "bảo vệ trực tiếp"; bảo mật và tôn trọng bản quyền; phản biện chủ động thay vì viết hộ.</li></ul></div>
+          <div class="p-5 rounded-xl border border-silicon/40 bg-cyan-50/40 space-y-4">
+            <h4 class="font-bold text-navy text-base">3. Minh chứng sản phẩm</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai6_trang6.jpg" target="_blank"><img src="hinh-anh/bai6_trang6.jpg" alt="Infographic Sử dụng AI có trách nhiệm" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Infographic Sử dụng AI có trách nhiệm</figcaption></figure><figure class="space-y-2 print-break-inside-avoid"><a href="hinh-anh/bai6_trang5.jpg" target="_blank"><img src="hinh-anh/bai6_trang5.jpg" alt="Bộ 6 nguyên tắc cá nhân" class="w-full rounded-xl border border-slate-200 bg-white" /></a><figcaption class="text-xs text-center text-slate-500">Bộ 6 nguyên tắc cá nhân</figcaption></figure></div>
+            <div class="no-print flex flex-wrap gap-3 justify-center">
+              <a href="tai-lieu/Bai6_26000851.pdf" target="_blank" class="px-4 py-2 rounded-lg bg-silicon text-navy font-semibold text-sm">Xem báo cáo đầy đủ (PDF)</a>
+              <a href="tai-lieu/Bai6_26000851.pdf" download class="px-4 py-2 rounded-lg bg-navy text-white font-semibold text-sm">Tải về</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TRANG 3: TỔNG KẾT ==================== -->
+    <section id="page-summary" class="page-section hidden fade-in space-y-6 print-break-before">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-silicon-dark">Trang Tổng kết &amp; Đánh giá bản thân</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">Hành trình phát triển năng lực số &amp; ứng dụng AI</h2>
+          </div>
+        </div>
+
+        <div id="copy-summary-body" class="space-y-6 text-sm text-slate-700 leading-relaxed">
+          <!-- Phần 1 -->
+          <div>
+            <h3 class="text-lg font-bold text-navy mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-navy text-silicon text-xs flex items-center justify-center font-bold">1</span>
+              Kiến thức &amp; Kỹ năng quan trọng nhất đã học (6 năng lực cốt lõi)
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-navy block mb-1">Tổ chức dữ liệu khoa học</strong>Thành thạo tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin, thư mục.</div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-navy block mb-1">Tìm kiếm học thuật chuyên sâu</strong>Tìm theo từ khóa trên cơ sở dữ liệu học thuật và đánh giá nguồn theo tiêu chí rõ ràng thay vì cảm tính.</div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-navy block mb-1">Tư duy Prompt Engineering</strong>Biết cách cấp vai trò, bối cảnh, chia bước lập luận và ràng buộc chống ảo giác để khai thác AI hiệu quả.</div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-navy block mb-1">Quản lý dự án &amp; hợp tác số</strong>Làm việc nhóm minh bạch hơn nhờ bảng Kanban, checklist tiến độ và lịch sử phiên bản.</div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-navy block mb-1">Sáng tạo nội dung đa phương tiện</strong>Biết kết hợp tốc độ của AI với tư duy thẩm mỹ và khả năng kiểm duyệt nội dung của con người.</div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong class="text-navy block mb-1">Liêm chính &amp; Đạo đức AI</strong>Xác lập rõ ranh giới sử dụng AI minh bạch, bảo mật dữ liệu và chịu trách nhiệm với sản phẩm học thuật.</div>
+            </div>
+          </div>
+
+          <!-- Phần 2 -->
+          <div class="p-5 rounded-xl bg-cyan-50/60 border border-cyan-200">
+            <h3 class="text-lg font-bold text-navy mb-2 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-navy text-silicon text-xs flex items-center justify-center font-bold">2</span>
+              Điểm tâm đắc nhất trong quá trình xây dựng Portfolio
+            </h3>
+            <p>Điều tâm đắc nhất là sự chuyển đổi từ cách học "làm xong từng bài rời rạc" sang tư duy <strong>hệ thống hóa thành một sản phẩm hoàn chỉnh</strong>. Khi gom 6 bài tập lại và phân tích sâu hơn về lý do thiết kế, cách đặt prompt và đạo đức AI, em hiểu rõ hơn giá trị thực tiễn của từng kỹ năng số đối với hành trình học tập ngành Công nghệ bán dẫn.</p>
+          </div>
+
+          <!-- Phần 3 -->
+          <div>
+            <h3 class="text-lg font-bold text-navy mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-navy text-silicon text-xs flex items-center justify-center font-bold">3</span>
+              Những thách thức thực tế &amp; Cách khắc phục
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-100 text-navy font-semibold">
+                  <tr>
+                    <th class="p-3 border-b border-slate-200">Thách thức gặp phải</th>
+                    <th class="p-3 border-b border-slate-200">Cách em đã khắc phục</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="p-3 font-semibold text-navy">Sắp xếp nội dung &amp; đồng bộ thẩm mỹ</td><td class="p-3">Dùng bảng màu navy – cyan, font chữ nhất quán và khung trình bày 3 phần cho cả 6 bài.</td></tr>
+                  <tr><td class="p-3 font-semibold text-navy">Thông tin do AI tạo có nguy cơ sai lệch</td><td class="p-3">Áp dụng ràng buộc chống ảo giác trong prompt và kiểm chứng lại bằng tài liệu học thuật uy tín.</td></tr>
+                  <tr><td class="p-3 font-semibold text-navy">Xuất bản cả URL lẫn file PDF không bị vỡ</td><td class="p-3">Kiểm tra quyền chia sẻ công khai, gắn link chữ song song với nội dung nhúng và tối ưu bố cục trang in.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Phần 4 -->
+          <div>
+            <h3 class="text-lg font-bold text-navy mb-2 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-md bg-navy text-silicon text-xs flex items-center justify-center font-bold">4</span>
+              Định hướng trưởng thành &amp; Kế hoạch ứng dụng tương lai
+            </h3>
+            <p>Trong các học kỳ tiếp theo với những môn chuyên ngành như <strong>Vật lý bán dẫn, Mạch điện tử và Thiết kế vi mạch</strong>, em sẽ tiếp tục tổ chức thư mục rõ ràng cho dữ liệu mô phỏng và báo cáo thí nghiệm, vận dụng kỹ năng tìm kiếm học thuật để đọc paper/datasheet quốc tế nhanh hơn, và coi AI là trợ lý hỗ trợ học tập có kiểm chứng. Portfolio này sẽ tiếp tục được mở rộng thành hồ sơ năng lực kỹ thuật cá nhân để phục vụ nghiên cứu và cơ hội thực tập sau này.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-12 bg-navy text-slate-300 border-t border-silicon/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs sm:text-sm">
+      <p>&copy; 2026 <strong class="text-white">Trần Tấn Dũng</strong> | Ngành Công nghệ bán dẫn | Học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</p>
+    </div>
+  </footer><!-- ==================== JAVASCRIPT ĐIỀU HƯỚNG & TIỆN ÍCH ==================== -->
+  <script>
+    // Chuyển trang chính: intro | projects | summary
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('fade-in');
+        void target.offsetWidth; // trigger reflow
+        target.classList.add('fade-in');
+      }
+
+      // Cập nhật trạng thái nút điều hướng
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-silicon/20', 'border', 'border-silicon/40', 'text-white');
+          btn.classList.remove('text-slate-200');
+        } else {
+          btn.classList.remove('bg-silicon/20', 'border', 'border-silicon/40', 'text-white');
+          btn.classList.add('text-slate-200');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mở thẳng 1 bài tập cụ thể trong Trang Dự án
+    function openProject(num) {
+      switchPage('projects');
+      document.querySelectorAll('.project-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById('project-' + num);
+      if (panel) panel.classList.remove('hidden');
+
+      // Đổi trạng thái tab
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (Number(btn.dataset.tab) === num) {
+          btn.className = 'tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-navy text-white shadow-sm';
+        } else {
+          btn.className = 'tab-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:border-silicon';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
